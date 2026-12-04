@@ -310,7 +310,7 @@ function annualModuleTile(item,key,event,patrol,context,colors=[]){
  const title=escapeHTML(item?.title||(event?'Add main event':'Add module'));
  const viewLabel=escapeHTML('View '+(item?.title||'module'));
  const view=item?(event?`<button class="annual-icon" data-annual-detail="${item.id}" aria-label="${viewLabel}" title="${viewLabel}">${eye}</button>`:`<a class="annual-icon" href="#${new URLSearchParams({module:item.id,patrol,from:'annual'}).toString()}" aria-label="${viewLabel}" title="${viewLabel}">${eye}</a>`):`<span class="annual-icon annual-icon-empty" aria-hidden="true">${eye}</span>`;
- return `<div class="annual-slot annual-module-tile ${item?'filled':''}" style="--area:${colors[0]||'#627968'};--tint:${colors[1]||(event?'#fbf4e4':'#fff')}">${view}<div class="annual-module-title">${title}${item&&!event?`<small>${escapeHTML(annualNeedLabel(item,patrol))}</small>`:''}</div><button class="annual-icon" data-annual-${event?'event':'slot'}="${key}" aria-label="${escapeHTML('Edit '+context+': '+(item?.title||'empty slot'))}" title="Edit assignment">${pencil}</button></div>`;
+ return `<div class="annual-slot annual-module-tile ${item?'filled':''}" style="--area:${colors[0]||'#627968'};--tint:${colors[1]||(event?'#fbf4e4':'#fff')}">${view}<div class="annual-module-title">${title}${item&&!event?`<small>${escapeHTML(annualNeedLabel(item,patrol))}</small>`:''}</div><button class="annual-icon" data-annual-${event?'event':'slot'}="${key}" aria-label="${escapeHTML('Edit '+context+': '+(item?.title||'empty slot'))}" title="Edit module">${pencil}</button></div>`;
 }
 
 function renderAnnual(){
